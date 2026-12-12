@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn French with Paris Cat Diary — verbs, phrases, and interactive practice for curious learners.">
+<title>Paris Cat Diary | A little French every day</title>
+<style>
+:root{--forest:#153f38;--cream:#fcf8ef;--gold:#e7c990;--ink:#243b34;--muted:#62716a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--cream);font-family:system-ui,-apple-system,sans-serif;line-height:1.6}a{color:inherit}header,main,footer{max-width:1100px;margin:auto;padding:22px}header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.logo{font:700 25px Georgia,serif;text-decoration:none}nav{display:flex;gap:20px;flex-wrap:wrap}nav a{text-decoration:none;font-weight:600;font-size:14px}.hero{background:var(--forest);color:white;border-radius:28px;display:grid;grid-template-columns:3fr 2fr;align-items:center;gap:20px;padding:clamp(28px,6vw,72px)}.kicker{text-transform:uppercase;letter-spacing:.17em;font-size:12px;font-weight:700;color:#e6c890}h1,h2,h3{font-family:Georgia,serif;line-height:1.15}h1{font-size:clamp(41px,7vw,76px);margin:16px 0}h2{font-size:clamp(29px,4vw,39px);margin:12px 0 22px}h3{font-size:24px;margin:10px 0}.hero p{max-width:470px}.btn,button{display:inline-block;border:0;border-radius:12px;padding:12px 19px;background:var(--gold);color:var(--forest);text-decoration:none;font:700 16px system-ui;cursor:pointer}.section{padding-top:48px;scroll-margin-top:20px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card,.panel{background:#fffefa;border:1px solid #e2dccf;border-radius:20px;padding:24px}.card p,.muted{color:var(--muted)}.card a{font-weight:700}.panel{max-width:800px}.verb-name{font:39px Georgia,serif;margin:15px 0}select{padding:11px;border-radius:10px;border:1px solid #b9c1b8;background:white;color:var(--forest);font:inherit}dl{display:grid;grid-template-columns:1fr 1fr;gap:5px}dt,dd{margin:0;border-bottom:1px solid #e6e6e3;padding:5px 0}dd{font-weight:700}.answers{display:flex;gap:10px;flex-wrap:wrap}.answers button{background:#e9eee7;border:1px solid #c6d0c5}.answers button:disabled{opacity:.75;cursor:default}.feedback{min-height:32px;font-weight:700}#next{background:var(--forest);color:white}button:disabled{opacity:.4;cursor:not-allowed}footer{margin-top:60px;border-top:1px solid #ddd5c6;color:var(--muted);font-size:14px}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d39d4a;outline-offset:3px}@media(max-width:650px){header,main,footer{padding:16px}.hero{grid-template-columns:1fr}.hero svg{max-height:225px}.grid{grid-template-columns:1fr}.section{padding-top:34px}}
+</style>
+</head>
+<body>
+<header><a href="#" class="logo">Paris Cat Diary</a><nav aria-label="Site navigation"><a href="#learn">Learn</a><a href="#verbs">Verbs</a><a href="#quiz">Quiz</a><a href="#phrases">Phrases</a></nav></header>
+<main>
+<div class="hero"><div><div class="kicker">Bonjour, French learner!</div><h1>A little French<br>every day.</h1><p>Discover the beauty of everyday French with Noir, your curious Parisian cat. One verb, one phrase, one small step at a time.</p><a class="btn" href="#learn">Start learning</a></div>
+<svg viewBox="0 0 300 270" role="img" aria-label="Noir, a black cat with emerald-green eyes, a pink nose and a gold pendant">
+<circle cx="150" cy="132" r="120" fill="#e9d8ad"/><path d="M15 234h270M211 234l15-94 16 94m-29-50h25m-24 26h27" fill="none" stroke="#b8a579" stroke-width="3"/><path d="M86 229q-8-74 64-74t64 74" fill="#202523"/><path d="M78 116L82 38l51 42q17-6 34 0l51-42 4 78q5 68-72 68t-72-68" fill="#202523"/><path d="M92 62l27 27-26 7m115-34-27 27 26 7" fill="#99747a"/><ellipse cx="120" cy="123" rx="18" ry="13" fill="#66cba1"/><ellipse cx="180" cy="123" rx="18" ry="13" fill="#66cba1"/><ellipse cx="120" cy="123" rx="4" ry="12"/><ellipse cx="180" cy="123" rx="4" ry="12"/><path d="M143 145q7-6 14 0l-7 7z" fill="#ec9fb0"/><path d="M150 152q-9 11-16 3m16-3q9 11 16 3" stroke="#ccc9c4" stroke-width="2" fill="none"/><path d="M101 177q49 40 98 0" fill="none" stroke="#cfad61" stroke-width="5"/><circle cx="150" cy="198" r="10" fill="#cfad61"/></svg></div>
+<section class="section" id="learn"><div class="kicker">Your learning corner</div><h2>Make French a daily habit.</h2><div class="grid">
+<article class="card"><div class="kicker">01 / Grammar</div><h3>French verbs</h3><p>Practice everyday verbs in the present tense.</p><a href="#verbs">Explore verbs →</a></article>
+<article class="card"><div class="kicker">02 / Practice</div><h3>Quick quiz</h3><p>A small challenge you can finish in minutes.</p><a href="#quiz">Take a quiz →</a></article>
+<article class="card"><div class="kicker">03 / Conversation</div><h3>Real-life phrases</h3><p>Useful French for cafés, greetings, and more.</p><a href="#phrases">Explore phrases →</a></article></div></section>
+<section class="section" id="verbs"><div class="kicker">Learn by doing</div><h2>French verb explorer</h2><div class="panel"><label for="verb">Choose a verb · Present tense</label><p><select id="verb"></select></p><div class="verb-name" id="verb-name"></div><dl id="forms"></dl><p class="muted" id="example"></p></div></section>
+<section class="section" id="quiz"><div class="kicker">Practice time</div><h2>Can you answer?</h2><div class="panel"><div class="kicker" id="progress"></div><h3 id="question"></h3><div class="answers" id="answers"></div><p class="feedback" id="feedback" aria-live="polite"></p><button id="next" disabled>Next question</button></div></section>
+<section class="section" id="phrases"><div class="kicker">Talk like a local</div><h2>Everyday French</h2><div class="grid"><article class="card"><h3>Bonjour !</h3><p>Hello! / Good morning!</p></article><article class="card"><h3>Je voudrais un café, s’il vous plaît.</h3><p>I would like a coffee, please.</p></article><article class="card"><h3>Merci beaucoup !</h3><p>Thank you very much!</p></article></div></section>
+<section class="section"><div class="panel"><div class="kicker">Keep exploring</div><h2>Learn with video</h2><p>Explore French verbs and everyday conversations on Paris Cat Diary.</p><a class="btn" href="https://www.youtube.com/results?search_query=Paris+Cat+Diary+French" rel="noopener" target="_blank">Find Paris Cat Diary on YouTube ↗</a></div></section>
+</main><footer>© Paris Cat Diary · A little French every day.</footer>
+<script>
+const verbs=[
+{word:'être',en:'to be',forms:['suis','es','est','sommes','êtes','sont'],example:'Je suis à Paris. — I am in Paris.'},
+{word:'avoir',en:'to have',forms:['ai','as','a','avons','avez','ont'],example:'J’ai un chat. — I have a cat.'},
+{word:'aller',en:'to go',forms:['vais','vas','va','allons','allez','vont'],example:'Je vais au café. — I am going to the café.'},
+{word:'faire',en:'to do / make',forms:['fais','fais','fait','faisons','faites','font'],example:'Je fais du sport. — I exercise.'},
+{word:'parler',en:'to speak',forms:['parle','parles','parle','parlons','parlez','parlent'],example:'Je parle français. — I speak French.'},
+{word:'aimer',en:'to love / like',forms:['aime','aimes','aime','aimons','aimez','aiment'],example:'J’aime les chats. — I love cats.'}
+];
+const el=id=>document.getElementById(id);
+verbs.forEach((v,i)=>el('verb').add(new Option(v.word,i)));
+function drawVerb(){const v=verbs[Number(el('verb').value)];el('verb-name').textContent=v.word+' — '+v.en;el('example').textContent=v.example;el('forms').replaceChildren();['je','tu','il / elle / on','nous','vous','ils / elles'].forEach((pronoun,i)=>{const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=pronoun;dd.textContent=v.forms[i];el('forms').append(dt,dd)})}el('verb').addEventListener('change',drawVerb);drawVerb();
+const questions=[
+['How do you say “I am” in French?',['Je suis','Je vais','J’ai'],0],
+['What does “Merci beaucoup” mean?',['Good morning','Thank you very much','See you soon'],1],
+['Complete: Nous ___ français.',['parlez','parle','parlons'],2],
+['How do you say “I have a cat”?',['J’ai un chat','Je suis un chat','Je vais au café'],0],
+['What does “aller” mean?',['To make','To go','To speak'],1]
+];
+let current=0,score=0,finished=false;function showQuestion(){finished=false;const q=questions[current];el('progress').textContent='Question '+(current+1)+' / '+questions.length;el('question').textContent=q[0];el('feedback').textContent='';el('answers').replaceChildren();el('next').disabled=true;el('next').textContent=current===questions.length-1?'See result':'Next question';q[1].forEach((answer,i)=>{const b=document.createElement('button');b.textContent=answer;b.addEventListener('click',()=>{if(finished)return;finished=true;if(i===q[2])score++;el('feedback').textContent=i===q[2]?'Bravo! Correct.':'Correct answer: '+q[1][q[2]];for(const btn of el('answers').children)btn.disabled=true;el('next').disabled=false});el('answers').append(b)})}el('next').addEventListener('click',()=>{if(current===questions.length){current=0;score=0;showQuestion();return}current++;if(current===questions.length){el('progress').textContent='Quiz complete';el('question').textContent='Your score: '+score+' / '+questions.length;el('answers').replaceChildren();el('feedback').textContent='A little practice every day makes progress!';el('next').textContent='Try again';el('next').disabled=false}else showQuestion()});showQuestion();
+</script></body></html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pariscatdiary.github.io/sitemap.xml

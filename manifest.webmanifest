@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Paris Cat Diary",
+  "short_name": "Paris Cat Diary",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#e8e4df",
+  "theme_color": "#faf7f2",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "/noir-app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

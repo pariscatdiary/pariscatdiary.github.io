@@ -20,5 +20,7 @@ const extra=document.createElement('style');extra.textContent='.pcd-language-not
 // Keep the selected lesson visible in the independently scrolling desktop navigation.
 function revealCurrent(){if(!wide.matches)return;const a=side.querySelector('[aria-current="page"]');if(!a)return;const ar=a.getBoundingClientRect(),sr=side.getBoundingClientRect();if(ar.top<sr.top||ar.bottom>sr.bottom)side.scrollTop+=ar.top-sr.top-16;}
 wide.addEventListener?.("change",revealCurrent);revealCurrent();
+// A restored page must not retain a modal or stale navigation state.
+window.addEventListener("pagehide",()=>close());
 window.addEventListener("pageshow",()=>{close();translate();revealCurrent()});window.addEventListener("storage",e=>{if(e.key==="pcd-language")translate()});
 })();

@@ -27,10 +27,9 @@
 <h2 lang="fr">Lundi 21 décembre 2026</h2>
 <p class="meta" data-en="Episode 01 · 3 min 18 sec · Emma · Paris time" data-ja="第1回 · 3分18秒 · エマ · パリ時間">Episode 01 · 3 min 18 sec · Emma · Paris time</p>
 <div class="player">
-<audio controls preload="metadata" src="/podcasts/bonjour-paris-2026-12-21-emma-final.mp3" aria-label="Bonjour Paris — 21 December 2026"></audio>
-<div class="player-row"><label><span data-en="Playback speed" data-ja="再生速度">Playback speed</span> <select class="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
-<a href="/podcasts/bonjour-paris-2026-12-21-emma-final.mp3" download data-en="Download MP3" data-ja="MP3をダウンロード">Download MP3</a></div>
-<p class="status audio-status" role="status" hidden></p>
+<p data-en="Video coming soon" data-ja="動画公開準備中">Video coming soon</p>
+<p data-en="Watch Bonjour Paris on YouTube when the episode is available. You can study the transcript below in the meantime." data-ja="公開後はYouTubeで視聴できます。それまでは下の台本で学習できます。">Watch Bonjour Paris on YouTube when the episode is available. You can study the transcript below in the meantime.</p>
+<a href="https://www.youtube.com/channel/UCJ-MMmOuxwnt4EtknBiKqwQ" target="_blank" rel="noopener noreferrer" data-en="Paris Cat Diary on YouTube" data-ja="YouTube公式チャンネル">Paris Cat Diary on YouTube</a>
 </div>
 <div class="expression">
 <p data-en="Expression of the day" data-ja="今日のフランス語表現">Expression of the day</p>
@@ -94,9 +93,6 @@
 (()=>{let lang='en';try{lang=localStorage.getItem('pcd-language')==='ja'?'ja':'en'}catch(e){}document.documentElement.lang=lang;document.querySelectorAll('[data-en][data-ja]').forEach(n=>n.textContent=lang==='ja'?n.dataset.ja:n.dataset.en);
 const tr=(en,ja)=>lang==='ja'?ja:en;
 document.querySelectorAll('.episode').forEach(episode=>{
- const audio=episode.querySelector('audio'), speed=episode.querySelector('.speed');
- speed.addEventListener('change',()=>{audio.playbackRate=Number(speed.value)});
- audio.addEventListener('error',()=>{const status=episode.querySelector('.audio-status');status.hidden=false;status.textContent=tr('Audio could not load. Try the MP3 link above.','音声を読み込めませんでした。上のMP3リンクをお試しください。')});
  episode.querySelectorAll('[data-script]').forEach(b=>b.addEventListener('click',()=>{episode.querySelectorAll('[data-script]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));episode.querySelectorAll('.transcript').forEach(x=>x.hidden=x.dataset.lang!==b.dataset.script)}));
  episode.querySelectorAll('.save-word').forEach(save=>save.addEventListener('click',()=>{const status=save.closest('p')?.querySelector('.word-status')||episode.querySelector('.expression .word-status');status.hidden=false;try{const key='pcd-vocabulary-v1',words=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(words))throw Error();const {fr,meaningEn:en,meaningJa:ja}=save.dataset;const norm=x=>x.trim().normalize('NFC').toLocaleLowerCase('fr');if(words.some(w=>w&&typeof w.fr==='string'&&norm(w.fr)===norm(fr))){status.textContent=tr('Already saved.','登録済みです。');return}words.push({fr,en,ja,stage:0,due:0});localStorage.setItem(key,JSON.stringify(words));status.textContent=tr('Saved to My Vocabulary.','単語帳に追加しました。')}catch(e){status.textContent=tr('Could not save. Please check browser storage settings.','保存できませんでした。ブラウザのストレージ設定をご確認ください。')}}));
  episode.querySelector('.quiz').addEventListener('submit',e=>{e.preventDefault();const correct=new FormData(e.currentTarget).get('answer')==='b';const status=episode.querySelector('.quiz-status');status.hidden=false;status.textContent=correct?tr('Bravo! It means to take your time.','正解！焦らず、ゆっくりするという意味です。'):tr('Not quite. Listen to the expression again and try once more.','もう一度表現を聞いて、挑戦してみましょう。')});

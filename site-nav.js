@@ -1,5 +1,5 @@
 (()=>{"use strict";
-const links=[["index.html","Home","ホーム"],["start-from-zero.html","Start from Zero","超入門"],["beginner-verbs.html","Beginner verbs","初級動詞"],["intermediate-verbs.html","Intermediate verbs","中級動詞"],["verb-endings.html","Verb endings","語尾暗記"],["grammar.html","Grammar","文法"],["relative-pronouns.html","Relative pronouns","関係代名詞"],["everyday.html","Everyday French","日常会話"],["emma.html","Speak with Emma","Emmaと会話"],["real-life.html","Real life","場面別会話"],["feel-french.html","Listening & video","リスニング・動画"],["podcast.html","Bonjour Paris! Podcast","Bonjour Paris! ポッドキャスト"],["practice.html","Practice","練習"],["paris-missions.html","Explore with Noir","Noirとパリ冒険"],["noir-diary.html","Noir’s Diary","Noirの物語"],["daily.html","Today’s French","今日のフランス語"],["learning-map.html","Learning record","学習記録"]];
+const links=[["index.html","Home","ホーム"],["todays-lesson.html","Today’s Lesson","今日のおすすめ学習"],["start-from-zero.html","Start from Zero","超入門"],["beginner-verbs.html","Beginner verbs","初級動詞"],["intermediate-verbs.html","Intermediate verbs","中級動詞"],["verb-endings.html","Verb endings","語尾暗記"],["grammar.html","Grammar","文法"],["relative-pronouns.html","Relative pronouns","関係代名詞"],["everyday.html","Everyday French","日常会話"],["emma.html","Speak with Emma","Emmaと会話"],["real-life.html","Real life","場面別会話"],["feel-french.html","Listening & video","リスニング・動画"],["podcast.html","Bonjour Paris! Podcast","Bonjour Paris! ポッドキャスト"],["practice.html","Practice","練習"],["paris-missions.html","Explore with Noir","Noirとパリ冒険"],["noir-diary.html","Noir’s Diary","Noirの物語"],["daily.html","Today’s French","今日のフランス語"],["learning-map.html","Learning record","学習記録"]];
 const style=document.createElement("style");style.textContent=`
 .pcd-side,.pcd-bottom{display:none}.pcd-side a,.pcd-bottom a,.pcd-bottom button{color:#555350;text-decoration:none;min-height:44px;display:flex;align-items:center;padding:8px 12px;font:600 14px/1.3 system-ui;box-sizing:border-box}.pcd-side a[aria-current=page],.pcd-bottom a[aria-current=page]{background:#e3deeb;border-radius:8px}.pcd-side a:focus-visible,.pcd-bottom a:focus-visible,.pcd-bottom button:focus-visible{outline:3px solid #80566a;outline-offset:-3px}.pcd-side small{display:block;padding:12px;color:#625f5b}.pcd-side h2{font:700 20px Georgia;margin:12px}.pcd-bottom button{background:none;border:0;margin:0;cursor:pointer}.pcd-side[hidden]{display:none!important}.pcd-top{display:none}.pcd-top button{min-height:44px;border:1px solid #d1ccc6;background:#faf7f2;color:#555350;border-radius:8px;padding:8px;font:600 14px system-ui}.pcd-top a{color:#555350;font:700 18px Georgia;text-decoration:none}.pcd-top button:focus-visible{outline:3px solid #80566a}
 @media(min-width:1000px){body.pcd-nav-ready{padding-left:240px}.pcd-side{display:block;position:fixed;inset:0 auto 0 0;width:240px;overflow:auto;background:#faf7f2;border-right:1px solid #d1ccc6;padding:12px;z-index:30;box-sizing:border-box}.pcd-side a{margin:2px 0}}
@@ -10,7 +10,7 @@ const path=location.pathname.split("/").pop()||"index.html";const nodes=[];const
 function link(row,parent){const a=document.createElement("a");a.href="/"+row[0];if(path===row[0])a.setAttribute("aria-current","page");nodes.push([a,row[1],row[2]]);parent.append(a);return a}
 links.splice(7,0,["my-vocabulary.html","My Vocabulary","単語帳"]);
 const groups=[
-["Start learning","学習を始める",["index.html","start-from-zero.html","daily.html"]],
+["Start learning","学習を始める",["index.html","todays-lesson.html","start-from-zero.html","daily.html"]],
 ["Verbs","動詞活用",["beginner-verbs.html","intermediate-verbs.html","verb-endings.html"]],
 ["Grammar","文法",["grammar.html","relative-pronouns.html"]],
 ["Conversation & listening","会話・リスニング",["everyday.html","emma.html","real-life.html","feel-french.html","podcast.html"]],
@@ -32,4 +32,13 @@ wide.addEventListener?.("change",revealCurrent);revealCurrent();
 // A restored page must not retain a modal or stale navigation state.
 window.addEventListener("pagehide",()=>close());
 window.addEventListener("pageshow",()=>{close();translate();revealCurrent()});window.addEventListener("storage",e=>{if(e.key==="pcd-language")translate()});
+
+// Today's Lesson uses opt-in fragment parameters to open an existing lesson at the suggested item.
+function openSuggestedLesson(){
+const raw=location.hash.slice(1);const m=/^pcd-(verb|phrase|level)=([^#]+)$/.exec(raw);if(!m)return;let value;try{value=decodeURIComponent(m[2])}catch(e){return}
+if((m[1]==="verb"&&["beginner-verbs.html","intermediate-verbs.html"].includes(path))||(m[1]==="phrase"&&path==="everyday.html")){const search=document.getElementById("search");if(!search)return;search.value=value.slice(0,120);search.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("list")?.scrollIntoView({block:"start"});return}
+if(m[1]==="level"&&["noir-diary.html","relative-pronouns.html","practice.html"].includes(path)){const level=document.getElementById("level");if(!level||![...level.options].some(o=>o.value===value))return;level.value=value;level.dispatchEvent(new Event("change",{bubbles:true}));if(path!=="noir-diary.html")document.getElementById("start")?.click();document.getElementById(path==="noir-diary.html"?"stories":path==="practice.html"?"game":"practice")?.scrollIntoView({block:"start"});}
+}
+if(/^#pcd-/.test(location.hash))requestAnimationFrame(openSuggestedLesson);
+
 })();

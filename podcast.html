@@ -112,7 +112,7 @@ document.querySelectorAll('.player[data-youtube-id]').forEach(player=>{
  const note=document.createElement('p');note.textContent=tr('Loading the player connects to YouTube. Playback requires internet.','プレーヤーを表示するとYouTubeに接続します。再生には通信が必要です。');
  player.replaceChildren(button,note);
  button.addEventListener('click',()=>{
- const frame=document.createElement('iframe');frame.title='Bonjour Paris! — YouTube';frame.src='https://www.youtube-nocookie.com/embed/'+id;frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';button.replaceWith(frame);
+ const frame=document.createElement('iframe');frame.title='Bonjour Paris! — YouTube';frame.src='https://www.youtube-nocookie.com/embed/'+id;frame.allow='encrypted-media; picture-in-picture; fullscreen';frame.loading='lazy';frame.allowFullscreen=true;frame.referrerPolicy='strict-origin-when-cross-origin';button.replaceWith(frame);frame.tabIndex=0;frame.focus();
  },{once:true});
  [[watch,tr('Watch on YouTube','YouTubeで見る')],[watch,tr('Like on YouTube','YouTubeで高評価')],['https://www.youtube.com/channel/UCJ-MMmOuxwnt4EtknBiKqwQ',tr('Subscribe to Paris Cat Diary','チャンネル登録')]].forEach(([href,label])=>{const a=document.createElement('a');a.href=href;a.textContent=label;a.target='_blank';a.rel='noopener noreferrer';player.append(a)});
 });

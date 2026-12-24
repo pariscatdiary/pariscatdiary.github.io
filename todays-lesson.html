@@ -46,6 +46,6 @@ const actions=node("div","","actions"),doneBtn=button(rec.done?tr("✓ Completed
 doneBtn.id=entry.id+"-done";reviewBtn.id=entry.id+"-review";actions.append(doneBtn,reviewBtn);li.append(meta,a,desc,actions);$("list").append(li)}}
 historyRender();reviewRender();if(focus)$(focus)?.focus()}
 function language(){let l="en";try{l=localStorage.getItem("pcd-language")==="ja"?"ja":"en"}catch(e){}document.documentElement.lang=l;render()}
-$("level").onchange=e=>{state.level=levels.includes(e.target.value)?e.target.value:"";save();render()};$("minutes").onchange=e=>{state.minutes=Number(e.target.value);save();render()};window.addEventListener("pageshow",()=>{language()});window.addEventListener("storage",e=>{if(e.key===key){state=readState(e.newValue);render()}if(e.key==="pcd-language")language()});language();
+$("level").onchange=e=>{state.level=levels.includes(e.target.value)?e.target.value:"";save();render()};$("minutes").onchange=e=>{state.minutes=Number(e.target.value);save();render()};window.addEventListener("pageshow",()=>{language()});document.addEventListener("visibilitychange",()=>{if(!document.hidden&&today!==dayKey())render()});window.addEventListener("storage",e=>{if(e.key===key){state=readState(e.newValue);render()}if(e.key==="pcd-language")language()});language();
 
 })();</script><script defer src="/site-nav.js"></script></body></html>

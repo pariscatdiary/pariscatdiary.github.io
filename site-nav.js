@@ -9,12 +9,13 @@ const side=document.createElement("nav"),bottom=document.createElement("nav");si
 const path=location.pathname.split("/").pop()||"index.html";const nodes=[];const englishOnly=new Set(["beginner-verbs.html","intermediate-verbs.html","everyday.html","emma.html","practice.html"]);
 function link(row,parent){const a=document.createElement("a");a.href="/"+row[0];if(path===row[0])a.setAttribute("aria-current","page");nodes.push([a,row[1],row[2]]);parent.append(a);return a}
 links.splice(7,0,["my-vocabulary.html","My Vocabulary","単語帳"]);
+links.push(["noir-games.html","Play with Noir","ノワールと遊ぼう"]);
 const groups=[
 ["Start learning","学習を始める",["index.html","todays-lesson.html","start-from-zero.html","daily.html"]],
 ["Verbs","動詞活用",["beginner-verbs.html","intermediate-verbs.html","verb-endings.html"]],
 ["Grammar","文法",["grammar.html","relative-pronouns.html"]],
 ["Conversation & listening","会話・リスニング",["everyday.html","emma.html","real-life.html","feel-french.html","podcast.html"]],
-["Practice & stories","練習・物語",["practice.html","paris-missions.html","noir-diary.html"]],
+["Practice & stories","練習・物語",["noir-games.html","practice.html","paris-missions.html","noir-diary.html"]],
 ["My learning","私の学習記録",["my-vocabulary.html","learning-map.html"]]];
 for(const [en,ja,paths] of groups){const section=document.createElement("section");const heading=document.createElement("h3");heading.className="pcd-group-title";nodes.push([heading,en,ja]);section.append(heading);for(const p of paths){const row=links.find(r=>r[0]===p);if(row)link(row,section)}side.append(section)}
 const groupStyle=document.createElement("style");groupStyle.textContent=".pcd-group-title{font:600 12px/1.4 system-ui;color:#625f5b;margin:16px 12px 4px;border-top:1px solid #d1ccc6;padding-top:10px}.pcd-side section{margin:0;padding:0}";document.head.append(groupStyle);const pending=document.createElement("small");side.append(pending);link(links[0],bottom);link(links.find(r=>r[0]==="my-vocabulary.html"),bottom);link(links.find(r=>r[0]==="learning-map.html"),bottom);const menu=document.createElement("button");menu.type="button";menu.setAttribute("aria-controls",side.id);menu.setAttribute("aria-expanded","false");bottom.append(menu);nodes.push([menu,"☰ Menu","☰ メニュー"]);

@@ -54,7 +54,21 @@ const savedReviews=read(reviewKey,{}),reviewState={};for(let i=0;i<levels.length
 function pending(level,mode="daily"){return reviewState[levels[level]].filter(x=>mode==="daily"||mode==="review"||x.type===mode)}
 function saveReviews(){return write(reviewKey,reviewState)}
 function date(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
-const prefs=read(key,{}),plan=read("pcd-todays-lesson-v1",{});let lang="en";try{lang=localStorage.getItem("pcd-language")==="ja"?"ja":"en"}catch{}
+const prefs=read(key,{}),plan=read("pcd-todays-lesson-v1",{}),query=new URLSearchParams(location.search),guided=query.get("guided")==="1",guidedKey="pcd-guided-lesson-v1";
+const guidedId=(level,time)=>date()+"|"+levels[level]+"|"+time;
+function guidedRecord(level,time){return read(guidedKey,{})[guidedId(level,time)]||null}
+function guidedSave(nextIndex=session.index,done=false){
+ if(!guided||session?.mode!=="daily")return true;
+ const records=read(guidedKey,{}),id=guidedId(session.level,session.time);
+ records[id]={rounds:session.rounds.map(r=>({...r,signature:reviewSignature(session.level,r)})),index:Math.min(nextIndex,session.rounds.length),reviewed:session.reviewed,revealed:session.revealed,done};
+ return write(guidedKey,records);
+}
+function guidedOffset(level,type){
+ const records=read(guidedKey,{}),days={};
+ for(const [id,r] of Object.entries(records)){const [day,lv]=id.split("|");if(day>=date()||lv!==levels[level]||!r?.done||!Array.isArray(r.rounds))continue;days[day]=Math.max(days[day]||0,r.rounds.filter(q=>q.type===type).length)}
+ return Object.values(days).reduce((a,b)=>a+b,0);
+}
+let lang="en";try{lang=localStorage.getItem("pcd-language")==="ja"?"ja":"en"}catch{}
 document.documentElement.lang=lang;const tr=(en,ja)=>lang==="ja"?ja:en,txt=(id,en,ja)=>$(id).textContent=tr(en,ja);
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function normalize(s){return s.normalize("NFC").toLowerCase().replace(/[’‘]/g,"'").replace(/\s*([.!?])\s*$/,"").replace(/\s+/g," ").trim()}
@@ -81,9 +95,17 @@ function makeRounds(mode,level,time){
  const num=time===5?3:time===10?6:9,seed=Math.floor(Date.parse(date()+"T00:00:00Z")/86400000),counts={sentence:0,verb:0,vocab:0},pools={};
  for(const type of Object.keys(counts)){pools[type]=mode==="daily"?data[level][type].map((_,i)=>i):shuffle(data[level][type].map((_,i)=>i))}
  const modes=mode==="daily"?["sentence","verb","vocab"]:[mode];
- return Array.from({length:num},(_,i)=>{const type=modes[i%modes.length],n=counts[type]++,p=pools[type],start=mode==="daily"?seed:0;const at=j=>p[((start+j)%p.length+p.length)%p.length];return {type,ids:type==="vocab"?Array.from({length:4},(_,j)=>at(n*4+j)):[at(n)]}});
+ return Array.from({length:num},(_,i)=>{const type=modes[i%modes.length],n=counts[type]++,p=pools[type],start=guided&&mode==="daily"?guidedOffset(level,type)*(type==="vocab"?4:1):mode==="daily"?seed:0;const at=j=>p[((start+j)%p.length+p.length)%p.length];return {type,ids:type==="vocab"?Array.from({length:4},(_,j)=>at(n*4+j)):[at(n)]}});
 }
-function start(mode){savePrefs();const level=Number($("level").value),time=Number($("time").value);if(mode==="review"&&!pending(level).length)return;session={mode,level,time,day:date(),rounds:mode==="review"?[]:makeRounds(mode,level,time),index:0,revealed:0,reviewed:0,reviewing:false,reviewSpec:null,reviewTotal:0,reviewSaved:true,challenge:$("challenge").checked};$("menu").hidden=true;$("finish").hidden=true;$("game").hidden=false;if(mode==="review")nextReview();else loadRound()}
+function start(mode){savePrefs();const level=Number($("level").value),time=Number($("time").value);if(mode==="review"&&!pending(level).length)return;session={mode,level,time,day:date(),rounds:mode==="review"?[]:makeRounds(mode,level,time),index:0,revealed:0,reviewed:0,reviewing:false,reviewSpec:null,reviewTotal:0,reviewSaved:true,challenge:$("challenge").checked};
+ if(guided&&mode==="daily"){
+   const saved=guidedRecord(level,time),valid=saved&&Array.isArray(saved.rounds)&&saved.rounds.length===session.rounds.length&&saved.rounds.every(q=>reviewSpecValid(level,q))&&Number.isInteger(saved.index)&&saved.index>=0&&saved.index<=saved.rounds.length;
+   if(valid&&(!saved.done||query.get("again")!=="1")){session.rounds=saved.rounds;session.index=saved.done?session.rounds.length:saved.index;session.revealed=Number(saved.revealed)||0;session.reviewed=Number(saved.reviewed)||0}
+   session.reviewSaved=guidedSave()&&session.reviewSaved;
+ }
+ $("menu").hidden=true;$("finish").hidden=true;$("game").hidden=false;
+ if(mode==="review"||session.index>=session.rounds.length)nextReview();else loadRound()
+}
 function activeSpec(){return session.reviewing?session.reviewSpec:session.rounds[session.index]}
 function rememberReview(){const spec=activeSpec(),level=session.level,signature=reviewSignature(level,spec);missedRound=true;const list=reviewState[levels[level]];reviewState[levels[level]]=[...list.filter(q=>reviewSignature(level,q)!==signature),{type:spec.type,ids:[...spec.ids],signature}];session.reviewSaved=saveReviews()&&session.reviewSaved}
 function clearReview(){const spec=activeSpec(),level=session.level,signature=reviewSignature(level,spec),list=reviewState[levels[level]],next=list.filter(q=>reviewSignature(level,q)!==signature);if(next.length<list.length){reviewState[levels[level]]=next;session.reviewed++;session.reviewSaved=saveReviews()&&session.reviewSaved}}
@@ -179,7 +201,7 @@ function conjugation(){return current.labels.map((s,i)=>s+(s.endsWith("’")?"":
 $("check").onclick=()=>{
  if(locked||!ready())return;checked=true;
  const type=current.type,r=current.rows[0],ok=type==="sentence"?normalize(typing()?$("entry").value:placed.map(word).join(" "))===normalize(current.answer.join(" ")):placed.every((id,i)=>word(id)===current.answer[i]);
- if(!ok){rememberReview();txt("feedback","Noir: Not quite. Try again or see the answer. We’ll review it later.","ノワール：あと少し。やり直すか正解を見よう。あとで復習しようね。");$("hints").open=true;render();return}
+ if(!ok){if(guided){finishRound(true);return}rememberReview();txt("feedback","Noir: Not quite. Try again or see the answer. We’ll review it later.","ノワール：あと少し。やり直すか正解を見よう。あとで復習しようね。");$("hints").open=true;render();return}
  finishRound(false)
 };
 $("reveal").onclick=()=>{if(!locked)finishRound(true)};
@@ -197,7 +219,7 @@ function finishRound(revealed){
   $("game").classList.add("correct");$("coach").classList.add("success");effect("success");
   txt("feedback",type==="sentence"?"✓ Correct! Bravo!":`✓ All ${current.answer.length} correct! Bravo!`,type==="sentence"?"✓ 正解！ Bravo !":`✓ 全${current.answer.length}個正解！ Bravo !`);
  }
- roundProgress();$("solution").hidden=false;
+ if(guided)session.reviewSaved=guidedSave(session.reviewing?session.index:session.index+1)&&session.reviewSaved;roundProgress();$("solution").hidden=false;
  $("answer").textContent=type==="sentence"?r[0]:type==="verb"?conjugation().join(revealed?"\n":" · "):current.rows.map(w=>w[0]+" — "+w[lang==="ja"?2:1]).join(revealed?"\n":" · ");
  txt("why",type==="sentence"?"This is the model expression. Notice the word order.":type==="verb"?"Each subject takes its own form. Some forms are identical.":"Each French word is paired with its meaning.",type==="sentence"?"教材の例文です。単語の順序を確認しましょう。":type==="verb"?"主語ごとに活用形が変わります。同じ形の主語もあります。":"フランス語と意味を組み合わせました。");
  $("source").href="/"+current.source;txt("source","Review the related lesson","関連教材で復習");
@@ -206,9 +228,9 @@ function finishRound(revealed){
  if(revealed){$("solution").focus({preventScroll:true});$("solution").scrollIntoView({block:"nearest",behavior:"auto"})}else $("next").focus()
 }
 $("listen").onclick=()=>{try{const s=current.type==="sentence"?current.rows[0][0]:current.type==="verb"?conjugation().join(". "):current.answer.join(". ");const u=new SpeechSynthesisUtterance(s);u.lang="fr-FR";u.rate=.85;const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase()==="fr-fr");if(voice)u.voice=voice;u.onerror=()=>txt("feedback","French voice is unavailable on this device.","この端末ではフランス語音声を再生できません。");speechSynthesis.cancel();speechSynthesis.speak(u)}catch{txt("feedback","Audio is unavailable.","音声を再生できません。")}};
-$("next").onclick=()=>{if(!locked)return;$("entry").disabled=false;if(session.reviewing){nextReview();return}session.index++;if(session.index<session.rounds.length){loadRound();return}nextReview()};
+$("next").onclick=()=>{if(!locked)return;$("entry").disabled=false;if(session.reviewing){nextReview();return}session.index++;if(guided)session.reviewSaved=guidedSave()&&session.reviewSaved;if(session.index<session.rounds.length){loadRound();return}nextReview()};
 function finishSession(){
- let saved=session.reviewSaved;
+ let saved=session.reviewSaved;if(guided)saved=guidedSave(session.rounds.length,true)&&saved;
  if(session.mode==="daily"){const records=read(dailyKey,{});records[session.day]={...(records[session.day]||{}),[levels[session.level]]:{rounds:session.rounds.length,time:session.time,revealed:session.revealed,reviewed:session.reviewed}};saved=write(dailyKey,records)&&saved}
  $("game").hidden=true;$("finish").hidden=false;txt("finishTitle","Bravo !","Bravo !");
  const count=session.rounds.length,reviewed=session.reviewed;
@@ -218,5 +240,16 @@ function finishSession(){
 };
 function menu(){try{speechSynthesis.cancel()}catch{}$("game").hidden=true;$("finish").hidden=true;$("menu").hidden=false;$("entry").disabled=false;session=null;status();$("daily").focus()}
 $("again").onclick=menu;$("leave").onclick=menu;
+if(guided){
+ if(!levels.includes(plan.level)||![5,10,15].includes(plan.minutes)){location.replace("/todays-lesson.html");return}
+ $("title").textContent=tr("Today's lesson with Noir","ノワールと今日の学習");
+ $("intro").textContent=tr(plan.level+" · about "+plan.minutes+" min",plan.level+"・目安"+plan.minutes+"分");
+ $("leave").textContent=tr("Pause","一旦終了");
+ $("leave").onclick=()=>{location.assign("/todays-lesson.html")};
+ $("again").textContent=tr("Return home","ホームに戻る");$("again").onclick=()=>{location.assign("/index.html")};
+ start("daily");
+}
+
 })();
 </script><script defer src="/site-nav.js"></script></body></html>
+
